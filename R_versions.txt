@@ -1,0 +1,15 @@
+[1] "R version 4.5.0 (2025-04-11)"
+      GenomeInfoDb      GenomicRanges            IRanges       RColorBrewer
+          "1.44.0"           "1.60.0"           "2.42.0"            "1.1.3"
+            UpSetR         data.table              dplyr            forcats
+           "1.4.0"         "1.18.2.1"            "1.2.1"            "1.0.0"
+           ggplot2            ggrepel               grid           magrittr
+           "4.0.3"            "0.9.8"            "4.5.0"            "2.0.5"
+         patchwork           pheatmap       plotgardener              purrr
+           "1.3.2"           "1.0.12"           "1.14.0"            "1.2.2"
+             readr        rtracklayer             scales            stringr
+           "2.1.5"           "1.68.0"            "1.4.0"            "1.6.0"
+            tibble              tidyr          tidyverse     universalmotif
+           "3.3.1"            "1.3.2"            "2.0.0"           "1.26.3"
+           ggExtra
+"optional, absent"

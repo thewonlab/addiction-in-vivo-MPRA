@@ -1,0 +1,37 @@
+# Run from the package root: Rscript code/redraw.R
+a <- read.delim("tables/ab_variant_membership.tsv", na.strings="NA")
+d <- read.delim("tables/cd_pool_activity.tsv")
+linked <- a$stratified != ""
+hit <- a$interaction == 1
+sexcounts <- function(group) c(sum(!hit & a$stratified==group), sum(hit & a$stratified==group))
+m <- sexcounts("male_linked"); f <- sexcounts("female_linked")
+counts <- c(sum(linked & !hit),sum(linked & hit),sum(!linked & hit))
+stopifnot(all(counts==c(502,65,25)),all(m==c(145,27)),all(f==c(357,38)))
+bars <- sapply(c("Silencing emVar","Enhancing emVar"),function(kind)
+  unlist(lapply(c("male_linked","female_linked"),function(g)
+    tabulate(a$interaction[a$stratified==g & a$emvar==kind]+1,2))))
+bars <- matrix(bars,nrow=2)
+stopifnot(all(bars==matrix(c(86,19,164,20,59,8,193,18),2)))
+dir.create("plots",showWarnings=FALSE)
+pdf("plots/sex_specific_emVars_regenerated.pdf",width=14,height=10,useDingbats=FALSE)
+layout(rbind(c(1,1,2,2,3,3,3,3),c(4,4,4,4,5,5,5,5),c(6,6,7,7,8,8,9,9)))
+circle <- function(x,y,r,col) symbols(x,y,circles=r,inches=FALSE,add=TRUE,bg=adjustcolor(col,.52),fg="#555555")
+blank <- function(){par(mar=c(1,1,3,1));plot.new();plot.window(c(0,1),c(0,1),asp=1)}
+blank();circle(.5,.65,.32,"#B98D58");circle(.5,.36,.32,"#DCB065")
+text(.5,c(.79,.50,.20),counts);title("a   Stratification / interaction",cex.main=.9)
+blank();circle(.35,.60,.31,"#DDAD5F");circle(.65,.60,.31,"#9CDADA");circle(.50,.36,.31,"#F1B8A6")
+text(c(.23,.50,.76,.36,.64,.5,.5),c(.68,.72,.68,.46,.46,.32,.55),c(counts[3],m[2],m[1],f[2],0,f[1],0));title("Interaction / male / female",cex.main=.9)
+par(mar=c(4,4,3,1));at <- barplot(bars,names.arg=c("Silencing\nMale","Silencing\nFemale","Enhancing\nMale","Enhancing\nFemale"),col=c("#B98D58","#805239"),border=NA,ylim=c(0,245),ylab="Number of emVars")
+text(rep(at,each=2),as.vector(rbind(bars[1,]/2,bars[1,]+bars[2,]/2)),as.vector(bars),col="white")
+legend("topleft",c("Stratification only","Also in interaction"),fill=c("#B98D58","#805239"),bty="n",cex=.8);title("b   Sex-stratified calls")
+set.seed(1)
+for(id in unique(d$eid)){
+ z <- d[d$eid==id,]; alleles <- unique(z$allele);labs <- rep(alleles,2)
+ vals <- unlist(lapply(c("Male","Female"),function(sex) lapply(alleles,function(al) z$log2_RNA_DNA[z$sex==sex & z$allele==al])),recursive=FALSE)
+ pos <- c(1:3,5:7);colors <- rep(c("#F4C456","#E78857","#A5A5A5"),2)
+ par(mar=c(3,4,4,1));boxplot(vals,at=pos,names=labs,col=colors,outline=FALSE,ylab="log2(RNA/DNA)",cex.axis=.8)
+ for(i in seq_along(vals)) points(jitter(rep(pos[i],length(vals[[i]])),amount=.12),vals[[i]],pch=21,bg=adjustcolor(colors[i],.8),cex=.7)
+ axis(3,at=c(2,6),labels=c("Male","Female"),tick=FALSE,line=-.5)
+ title(paste(z$panel[1],sub("_([^_]+):.*","",id)),cex.main=.85,line=1.7)
+}
+dev.off()

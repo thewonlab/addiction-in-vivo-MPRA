@@ -1,0 +1,45 @@
+Figure	Panels	Job prefix	Coverage	Notes
+Figure 1	a,c	-	Artwork	Library workflow and class schematic
+Figure 1	b	Fig1b_	Redraw	After-QC trait memberships, UpSetR in place of ComplexUpset
+Figure 1	d,e,f	Fig1_render	Redraw	Controls, allele activity and logFC scatter. Marginal densities use patchwork if ggExtra is absent.
+Figure 1	g	Fig1g_	Redraw	Use emVar category waffle
+Figure 2	a	Fig2a_	Redraw	E073 ChromHMM
+Figure 2	b	Fig2b_,histone	Redraw	Brain ATAC uses log10(x). GLU histones use log10(1 + x). Four P values verified.
+Figure 2	c	Fig2c_	Redraw	Herring matrices
+Figure 2	d	Fig2d_	Partial	HOMER dot plot and known motif table. Published row selection and layout manual.
+Figure 2	e	Fig2e_	Redraw	motifbreakR
+Figure 2	f	tracks	Redraw	ZN135 (ZNF135) and ATF3, 8-kb context with 50-bp motif
+Figure 3	a	-	Artwork	Mapping schematic
+Figure 3	b,c,d,f	redraw_fig3	Redraw	Mapping, GO and SingleBrain composite
+Figure 3	e	DRD2_locus	Review	Original locus layers, GENCODE v33 protein-coding and highlighted gene spans replace TxDb gene models
+Figure 4	a	MetaBrain	Redraw	Full nonzero MetaBrain pairs, 144 observations, Pearson r 0.33577
+Figure 4	b	plot_microc	Redraw	MetaBrain Full, 102/144, frozen 10000 sign flips
+Figure 4	c,d	plot_lava,plot_pleiotropic_proportions	Redraw	LAVA flow and pleiotropic fractions
+Figure 4	e	plot_siletti	Redraw	Neuron heatmap
+Figure 4	f	plot_st_selected	Review	Use expression maps. Packaged no-vascular version, exact section/cell inclusion in assembled PDF not independently established
+Figure 4	g	DRD2	Redraw	Regional RNA/ATAC and section 426, 51180 neurons
+Figure 4	h	odds	Redraw	Six disease groups
+Figure 5	a	benchmark	Redraw	Frontal cortex tracks. Source P for silencing vs non DNase is 1.20772e-22
+Figure 5	b	-	Artwork	Training schematic.
+Figure 5	c,d,e,f	benchmark	Redraw	Two ROC/violin comparisons and allelic direction. Predictions held fixed.
+Extended Data Figure 1	a,b	-	Missing	FUMA tissue and heritability analyses. Could not identify original numerical inputs and code
+Extended Data Figure 1	c	SuppFig1_	Redraw	From stored UMAP coordinates
+Extended Data Figure 1	d,e	summary	Redraw	Pearson matrices from individual and pooled logRD pairs (28 and 14)
+Extended Data Figure 2	a	-	Artwork	Processing schematic
+Extended Data Figure 2	b	SuppFig2b_	Table	Frozen counts validated. Flow diagram manually assembled.
+Extended Data Figure 2	c,d,e,f	SuppFig2c_,SuppFig2d_,SuppFig2e_,SuppFig2f_	Redraw	Activity, counts, locus distribution and direction
+Extended Data Figure 3	a,b,c,d	sex	Redraw	Sex stratification and interactions. chr15:79045868 T/C.
+Extended Data Figure 4	a,b,c	SuppFig3a_,SuppFig3bd_	Redraw	Legacy suffix d corresponds to displayed c
+Extended Data Figure 5	a,b,c	summary	Redraw	Stage fractions, row-scaled stage averages and log OR with SE. Sorting reconstructed.
+Extended Data Figure 5	d	-	Missing	Rep/Act curation source unverified. Do not infer functions from odds ratios.
+Extended Data Figure 5	e	tracks	Redraw	Four other motif and ATAC examples
+Extended Data Figure 6	a,b,c,d,g	redraw_suppfig5	Redraw	Mapping and SingleBrain summaries
+Extended Data Figure 6	e	summary	Redraw	Frozen gene counts and locus ranks. Reconstructed layout.
+Extended Data Figure 6	f	CADM2_locus	Review	Same gene span substitution as Figure 3e
+Extended Data Figure 7	a,b,c,d	plot_otters,plot_external,design,plot_pleiotropic_go	Redraw	TWAS, external overlap, design and GO
+Extended Data Figure 7	e	plot_siletti	Redraw	Three non-neuronal panels
+Extended Data Figure 7	f	plot_st_selected	Review	Coronal maps, same caveat as Figure 4f
+Extended Data Figure 7	g	disease	Redraw	Combined disease enrichment heatmap
+Extended Data Figure 8	a	benchmark	Redraw	Parietal lobe predictions.
+Extended Data Figure 8	b,c	benchmark	Redraw	Enhancing vs silencing, nine model configurations
+Extended Data Figure 8	d,e,f	mapping	Redraw	TF permutation summary, testable RNA links (307/518, 355/532), gene overlap
